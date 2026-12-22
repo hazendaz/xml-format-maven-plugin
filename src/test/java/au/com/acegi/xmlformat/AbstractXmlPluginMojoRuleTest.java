@@ -206,6 +206,100 @@ class AbstractXmlPluginTest {
     }
 
     /**
+     * Xml format uses default includes and excludes when null.
+     *
+     * @throws Exception the exception
+     */
+    @Test
+    void xmlFormatUsesDefaultIncludesAndExcludesWhenNull() throws Exception {
+        final File proj = createProjectDir("null-patterns");
+        final File target = createTargetDir(proj);
+        writeXmlFile(proj, "sample.xml", UNFORMATTED_XML);
+
+        final XmlFormatPlugin mojo = configureMojo(new XmlFormatPlugin(), proj, target);
+        mojo.setIncludes((String[]) null);
+        mojo.setExcludes((String[]) null);
+        mojo.execute();
+
+        assertThat(fileToString(proj.toPath().resolve("sample.xml").toFile()), containsString("\n"));
+    }
+
+    /**
+     * Xml format uses default includes when empty.
+     *
+     * @throws Exception the exception
+     */
+    @Test
+    void xmlFormatUsesDefaultIncludesWhenEmpty() throws Exception {
+        final File proj = createProjectDir("empty-patterns");
+        final File target = createTargetDir(proj);
+        writeXmlFile(proj, "sample.xml", UNFORMATTED_XML);
+
+        final XmlFormatPlugin mojo = configureMojo(new XmlFormatPlugin(), proj, target);
+        mojo.setIncludes();
+        mojo.setExcludes();
+        mojo.execute();
+
+        assertThat(fileToString(proj.toPath().resolve("sample.xml").toFile()), containsString("\n"));
+    }
+
+    /**
+     * Xml format uses explicit line separator.
+     *
+     * @throws Exception the exception
+     */
+    @Test
+    void xmlFormatUsesExplicitLineSeparator() throws Exception {
+        final File proj = createProjectDir("custom-separator");
+        final File target = createTargetDir(proj);
+        writeXmlFile(proj, "sample.xml", UNFORMATTED_XML);
+
+        final XmlFormatPlugin mojo = configureMojo(new XmlFormatPlugin(), proj, target);
+        setFieldValue(mojo, "lineSeparator", "||");
+        mojo.execute();
+
+        assertThat(fileToString(proj.toPath().resolve("sample.xml").toFile()), containsString("||"));
+    }
+
+    /**
+     * Xml format can include the target folder.
+     *
+     * @throws Exception the exception
+     */
+    @Test
+    void xmlFormatCanIncludeTheTargetFolder() throws Exception {
+        final File proj = createProjectDir("include-target");
+        final File target = createTargetDir(proj);
+        final File targetXml = target.toPath().resolve("sample.xml").toFile();
+        writeXmlFile(target, "sample.xml", UNFORMATTED_XML);
+
+        final XmlFormatPlugin mojo = configureMojo(new XmlFormatPlugin(), proj, target);
+        mojo.setSkipTargetFolder(false);
+        mojo.execute();
+
+        assertThat(fileToString(targetXml), containsString("\n"));
+    }
+
+    /**
+     * Xml format does not exclude target when configured target is elsewhere.
+     *
+     * @throws Exception the exception
+     */
+    @Test
+    void xmlFormatDoesNotExcludeTargetWhenConfiguredTargetIsElsewhere() throws Exception {
+        final File proj = createProjectDir("external-target");
+        final File target = createTargetDir(proj);
+        final File targetXml = target.toPath().resolve("sample.xml").toFile();
+        writeXmlFile(target, "sample.xml", UNFORMATTED_XML);
+
+        final XmlFormatPlugin mojo = configureMojo(new XmlFormatPlugin(), proj,
+                proj.toPath().resolve("separate-build").resolve("target").toFile());
+        mojo.execute();
+
+        assertThat(fileToString(targetXml), containsString("\n"));
+    }
+
+    /**
      * Xml format skip does not modify files.
      *
      * @throws Exception the exception

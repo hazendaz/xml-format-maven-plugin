@@ -256,6 +256,23 @@ public class FormatUtilTest {
     }
 
     /**
+     * Test external entity is resolved as empty content.
+     *
+     * @throws DocumentException the document exception
+     * @throws IOException the io exception
+     */
+    @Test
+    void testExternalEntityIsResolvedAsEmptyContent() throws DocumentException, IOException {
+        final String xml = "<!DOCTYPE root [<!ENTITY external SYSTEM 'https://example.invalid/entity.txt'>]>"
+                + "<root>&external;</root>";
+        final ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        format(new java.io.ByteArrayInputStream(xml.getBytes(UTF_8)), out, new XmlOutputFormat());
+
+        assertThat(out.toString(UTF_8), containsString("<root/>"));
+    }
+
+    /**
      * Unformatted will change.
      *
      * @throws DocumentException the document exception
