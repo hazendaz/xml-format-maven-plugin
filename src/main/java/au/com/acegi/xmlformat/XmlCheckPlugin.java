@@ -25,6 +25,12 @@ import org.dom4j.DocumentException;
 @Mojo(name = "xml-check", defaultPhase = PROCESS_SOURCES, threadSafe = true)
 public final class XmlCheckPlugin extends AbstractXmlPlugin {
 
+    /**
+     * Instantiates a new xml check plugin.
+     */
+    public XmlCheckPlugin() {
+    }
+
     @Override
     protected boolean processFile(final File input, final XmlOutputFormat fmt) throws DocumentException, IOException {
         final boolean needsFormatting = needsFormatting(input, fmt);

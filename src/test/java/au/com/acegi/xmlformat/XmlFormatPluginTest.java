@@ -70,6 +70,12 @@ public class XmlFormatPluginTest {
     private File toChange;
 
     /**
+     * Instantiates a new xml format plugin test.
+     */
+    public XmlFormatPluginTest() {
+    }
+
+    /**
      * Before.
      *
      * @throws IOException the io exception
@@ -229,6 +235,11 @@ public class XmlFormatPluginTest {
         return result;
     }
 
+    /**
+     * Setup log is debug enabled and is error enabled stubs.
+     *
+     * @param isDebugEnabledReturnValue the is debug enabled return value
+     */
     private void setupLogIsDebugEnabledAndIsErrorEnabledStubs(boolean isDebugEnabledReturnValue) {
         when(log.isDebugEnabled()).thenReturn(isDebugEnabledReturnValue);
         when(log.isErrorEnabled()).thenReturn(true);

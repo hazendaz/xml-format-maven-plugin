@@ -22,6 +22,12 @@ import org.dom4j.DocumentException;
 @Mojo(name = "xml-format", defaultPhase = PREPARE_PACKAGE, threadSafe = true)
 public final class XmlFormatPlugin extends AbstractXmlPlugin {
 
+    /**
+     * Instantiates a new xml format plugin.
+     */
+    public XmlFormatPlugin() {
+    }
+
     @Override
     protected boolean processFile(final File input, final XmlOutputFormat fmt) throws DocumentException, IOException {
         final boolean changed = formatInPlace(input, fmt);

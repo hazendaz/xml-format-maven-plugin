@@ -19,6 +19,12 @@ import org.junit.jupiter.api.Test;
 public class LineEndingTest {
 
     /**
+     * Instantiates a new line ending test.
+     */
+    public LineEndingTest() {
+    }
+
+    /**
      * System ending is system separator.
      */
     @Test

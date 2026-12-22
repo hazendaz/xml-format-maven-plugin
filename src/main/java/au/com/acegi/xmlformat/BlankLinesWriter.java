@@ -82,6 +82,12 @@ class BlankLinesWriter extends XMLWriter {
         private int newLinesCount;
 
         /**
+         * Instantiates a new new lines handler.
+         */
+        private NewLinesHandler() {
+        }
+
+        /**
          * Processes the token, counting the newlines and producing at most one in output.
          *
          * @param token

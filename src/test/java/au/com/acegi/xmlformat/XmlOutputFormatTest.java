@@ -18,6 +18,12 @@ import org.junit.jupiter.api.Test;
 public class XmlOutputFormatTest {
 
     /**
+     * Instantiates a new xml output format test.
+     */
+    public XmlOutputFormatTest() {
+    }
+
+    /**
      * Default indent size is two.
      */
     @Test

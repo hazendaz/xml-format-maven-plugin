@@ -64,6 +64,12 @@ public class XmlCheckPluginTest {
     private File target;
 
     /**
+     * Instantiates a new xml check plugin test.
+     */
+    public XmlCheckPluginTest() {
+    }
+
+    /**
      * Before.
      *
      * @throws IOException the io exception
@@ -213,6 +219,9 @@ public class XmlCheckPluginTest {
         return result;
     }
 
+    /**
+     * Setup log is debug enabled and is error enabled stubs.
+     */
     private void setupLogIsDebugEnabledAndIsErrorEnabledStubs() {
         when(log.isDebugEnabled()).thenReturn(true);
         when(log.isErrorEnabled()).thenReturn(true);

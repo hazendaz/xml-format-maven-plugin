@@ -42,6 +42,12 @@ class AbstractXmlPluginTest {
     @TempDir
     private File tmp;
 
+    /**
+     * Instantiates a new abstract xml plugin test.
+     */
+    AbstractXmlPluginTest() {
+    }
+
     // -------------------------------------------------------------------------
     // Mojo instantiation
     // -------------------------------------------------------------------------
@@ -375,6 +381,7 @@ class AbstractXmlPluginTest {
      * Applies the mandatory parameters to any {@link AbstractXmlPlugin} mojo via package-private setters.
      * Also sets {@code @Parameter} fields whose Maven defaults differ from their Java field defaults.
      
+     * @param <T> the t
      * @param mojo the mojo
      * @param baseDir the base dir
      * @param targetDir the target dir

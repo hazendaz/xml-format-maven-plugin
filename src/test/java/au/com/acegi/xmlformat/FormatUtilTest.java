@@ -43,6 +43,12 @@ public class FormatUtilTest {
     private File tmp;
 
     /**
+     * Instantiates a new format util test.
+     */
+    public FormatUtilTest() {
+    }
+
+    /**
      * Formatted will not change.
      *
      * @throws DocumentException the document exception

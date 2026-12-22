@@ -177,6 +177,12 @@ public abstract class AbstractXmlPlugin extends AbstractMojo {
     @Parameter(property = "keepBlankLines", defaultValue = "false")
     private boolean keepBlankLines;
 
+    /**
+     * Instantiates a new abstract xml plugin.
+     */
+    public AbstractXmlPlugin() {
+    }
+
     @Override
     public void execute() throws MojoExecutionException, MojoFailureException {
         assert baseDirectory != null;

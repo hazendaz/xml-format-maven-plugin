@@ -32,6 +32,12 @@ public class IOTest {
     private File tmp;
 
     /**
+     * Instantiates a new io test.
+     */
+    public IOTest() {
+    }
+
+    /**
      * Hash1.
      *
      * @throws IOException the io exception

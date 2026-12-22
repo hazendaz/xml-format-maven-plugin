@@ -17,6 +17,12 @@ import org.junit.jupiter.api.Test;
 class HelpMojoTest {
 
     /**
+     * Instantiates a new help mojo test.
+     */
+    HelpMojoTest() {
+    }
+
+    /**
      * Execute supports detailed output with invalid sizing.
      */
     @Test
