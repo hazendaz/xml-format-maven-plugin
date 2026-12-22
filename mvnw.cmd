@@ -19,7 +19,7 @@
 @REM ----------------------------------------------------------------------------
 
 @REM ----------------------------------------------------------------------------
-@REM Apache Maven Wrapper startup batch script, version 3.4.1-SNAPSHOT
+@REM Apache Maven Wrapper startup batch script, version 3.4.0.patch
 @REM
 @REM Optional ENV vars
 @REM   MVNW_REPOURL - repo url base for downloading maven distribution
@@ -183,7 +183,7 @@ try {
     $installerClasspath = "$TMP_DOWNLOAD_DIR"
   }
   # key=value, so they are never empty: Windows PowerShell drops empty arguments
-  $installerArgs = @($distributionUrl, $MAVEN_HOME, $MVN_CMD, "3.4.1-SNAPSHOT",
+  $installerArgs = @($distributionUrl, $MAVEN_HOME, $MVN_CMD, "3.4.0.patch",
     "distributionSha256Sum=$distributionSha256Sum", "distributionSha512Sum=$distributionSha512Sum")
   & $JAVACMD -cp $installerClasspath org.apache.maven.wrapper.DistributionInstaller @installerArgs
   if ($LASTEXITCODE -ne 0) {

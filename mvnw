@@ -19,7 +19,7 @@
 # ----------------------------------------------------------------------------
 
 # ----------------------------------------------------------------------------
-# Apache Maven Wrapper startup batch script, version 3.4.1-SNAPSHOT
+# Apache Maven Wrapper startup batch script, version 3.4.0.patch
 #
 # Optional ENV vars
 # -----------------
@@ -259,7 +259,7 @@ else
   installerClasspath="$TMP_DOWNLOAD_DIR"
 fi
 "$(native_path "$JAVACMD")" -cp "$(native_path "$installerClasspath")" org.apache.maven.wrapper.DistributionInstaller \
-  "$installerUrl" "$(native_path "$MAVEN_HOME")" "$MVN_CMD" "3.4.1-SNAPSHOT" \
+  "$installerUrl" "$(native_path "$MAVEN_HOME")" "$MVN_CMD" "3.4.0.patch" \
   "distributionSha256Sum=${distributionSha256Sum-}" "distributionSha512Sum=${distributionSha512Sum-}" \
   || die "Failed to install the Maven distribution"
 
