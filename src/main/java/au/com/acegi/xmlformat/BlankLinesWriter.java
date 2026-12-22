@@ -10,6 +10,7 @@ package au.com.acegi.xmlformat;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.io.UnsupportedEncodingException;
+import java.util.regex.Pattern;
 
 import org.apache.commons.lang3.StringUtils;
 import org.dom4j.Node;
@@ -19,6 +20,9 @@ import org.dom4j.io.XMLWriter;
  * Subclass of {@link XMLWriter} that preserves blank lines in outupt (at most one of them, among two subsequent tags).
  */
 class BlankLinesWriter extends XMLWriter {
+
+    /** The whitespace pattern. */
+    private static final Pattern WHITESPACE_PATTERN = Pattern.compile("[ \\t\\r\\f]+");
 
     /**
      * Instantiates a new blank lines writer.
@@ -44,7 +48,7 @@ class BlankLinesWriter extends XMLWriter {
 
         if (getOutputFormat().isTrimText()) {
             boolean first = true;
-            final String[] tokens = input.split("[ \\t\\r\\f]+");
+            final String[] tokens = WHITESPACE_PATTERN.split(input);
 
             final NewLinesHandler newLinesHandler = new NewLinesHandler();
             for (int i = 0; i < tokens.length; i++) {
