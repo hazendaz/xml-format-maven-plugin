@@ -48,7 +48,7 @@ class BlankLinesWriter extends XMLWriter {
 
         if (getOutputFormat().isTrimText()) {
             boolean first = true;
-            final String[] tokens = WHITESPACE_PATTERN.split(input);
+            final String[] tokens = WHITESPACE_PATTERN.splitAsStream(input).toArray(String[]::new);
 
             final NewLinesHandler newLinesHandler = new NewLinesHandler();
             for (int i = 0; i < tokens.length; i++) {
