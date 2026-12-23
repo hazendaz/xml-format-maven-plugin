@@ -8,14 +8,6 @@
     "optional" : false,
     "integrity" : "sha512:P0SpMtjADP7uLrBXvNfDAaLQKQY+CpFuHiCzrsSHfRnWei/YqvWPotWgATPRYCEop/UJEv+2yrx7D9x/vaP4oQ=="
   }, {
-    "groupId" : "com.fasterxml.woodstox",
-    "artifactId" : "woodstox-core",
-    "version" : "7.2.2",
-    "scope" : "test",
-    "type" : "jar",
-    "optional" : false,
-    "integrity" : "sha512:lKnR7n+sp3LnJtafPpYJW44FutaIqyykWkTw7xPneL1A0B4V7HRrgLppJIqrNGia2iT+3JBif+WACCcFee5VOA=="
-  }, {
     "groupId" : "com.github.spotbugs",
     "artifactId" : "spotbugs-annotations",
     "version" : "4.10.5",
@@ -226,22 +218,6 @@
     "integrity" : "sha512:wF+JlderdJlHE+6Doq8fKO7ipX3ekw509hePp2vaxtFQwg9KRivPge77bpHCT+8SYOR69To9xijkXilVZtiTyA=="
   }, {
     "groupId" : "org.apache.maven",
-    "artifactId" : "maven-api-annotations",
-    "version" : "4.0.0-rc-7",
-    "scope" : "test",
-    "type" : "jar",
-    "optional" : false,
-    "integrity" : "sha512:0qar+9QG5e5YiLzYWlgVjKMJ0NSXtWv+Y9lE3aeFud0nLxSUII7X7cUmJHQ6vXbbxZwDrrVC8pMlBoFVW3ofgQ=="
-  }, {
-    "groupId" : "org.apache.maven",
-    "artifactId" : "maven-api-xml",
-    "version" : "4.0.0-rc-7",
-    "scope" : "test",
-    "type" : "jar",
-    "optional" : false,
-    "integrity" : "sha512:XcuIAIgQvaIxdIV+AmshWNl/o0+WSoRV6BV4ZTNEFb4IllQ+Hp9MZtToeJCRo3KlePC/br1UaKXGP2pJoJt77Q=="
-  }, {
-    "groupId" : "org.apache.maven",
     "artifactId" : "maven-artifact",
     "version" : "3.10.3",
     "scope" : "provided",
@@ -321,14 +297,6 @@
     "optional" : false,
     "integrity" : "sha512:SLfzMSUI+4fFTAiDlefIcrCxpevhO6tHizI3+49Mbu74Dr+/BqhhZHu4ao/wS/VXux0i9Im6hTkQkY+4rp46NA=="
   }, {
-    "groupId" : "org.apache.maven",
-    "artifactId" : "maven-xml",
-    "version" : "4.0.0-rc-7",
-    "scope" : "test",
-    "type" : "jar",
-    "optional" : false,
-    "integrity" : "sha512:CCarwAmELVVTPDTXJUNiuaRUDjnY13kiCnkOE/KVMfgYVoh7x5Z8ms4lKg6anPrfktAYFbqScBn+licpsDfjxQ=="
-  }, {
     "groupId" : "org.apiguardian",
     "artifactId" : "apiguardian-api",
     "version" : "1.1.2",
@@ -403,19 +371,11 @@
   }, {
     "groupId" : "org.codehaus.plexus",
     "artifactId" : "plexus-xml",
-    "version" : "4.2.2",
+    "version" : "3.1.2",
     "scope" : "test",
     "type" : "jar",
     "optional" : false,
-    "integrity" : "sha512:2LHWcaqiZC6Ty0vQ+TEzPW2jhXsMtz+sJfvR6o4EOWsuuBoGihQEx0IN3EEO3e1Fss5juS6KKiKMJrc40AI5Ig=="
-  }, {
-    "groupId" : "org.codehaus.woodstox",
-    "artifactId" : "stax2-api",
-    "version" : "4.3.0",
-    "scope" : "test",
-    "type" : "jar",
-    "optional" : false,
-    "integrity" : "sha512:TRv1yzqANCPFQgBQwkUie5RKy0ztKegJXkcLw6dC1qBXxIT6HVMbWJM+2PgdUtW7/IQGrMQkH25OxMURb+MNUw=="
+    "integrity" : "sha512:XHwLX0RiYMPIyB1L0CYZYvf6WO7PBWy+CZCwrL+lFPrfLE91f4qiH09xzJqqHgBPgAuPdjYivkgU0eZ2GumdmQ=="
   }, {
     "groupId" : "org.dom4j",
     "artifactId" : "dom4j",
