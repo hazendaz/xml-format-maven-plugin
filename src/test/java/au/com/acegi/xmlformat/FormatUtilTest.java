@@ -20,6 +20,7 @@ import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
@@ -46,6 +47,50 @@ public class FormatUtilTest {
      * Instantiates a new format util test.
      */
     public FormatUtilTest() {
+    }
+
+    /** Keep significant whitespace and escape text when normalizing line endings. */
+    @Test
+    void preservesSignificantWhitespace() throws DocumentException, IOException {
+        final XmlOutputFormat fmt = new XmlOutputFormat();
+        fmt.setSuppressDeclaration(true);
+        fmt.setPadText(false);
+        fmt.setLineSeparator("\r\n");
+        final String xml = "<root xml:space=\"preserve\">  A &amp; B\n  C  </root>";
+        final ByteArrayOutputStream out = new ByteArrayOutputStream();
+        format(new ByteArrayInputStream(xml.getBytes(UTF_8)), out, fmt);
+        assertThat(out.toString(UTF_8), is(xml.replace("\n", "\r\n") + "\r\n"));
+    }
+
+    /** Verify issue 37 with both writers and a second formatting pass. */
+    @Test
+    void preservesMultilineContentAndLineEndings() throws DocumentException, IOException {
+        final String list = "\n    A.java,\n    B.java,\n    C.java,\n  ";
+        final String start = "<project>\n  <version>1</version>\n";
+        final String cdata = "  <a><![CDATA[" + list + "]]></a>\n  <b>";
+        final String end = "</b>\n</project>\n";
+        final String input = start + "\n\n" + cdata + list + end;
+        for (final boolean keep : new boolean[] { false, true }) {
+            for (final boolean trim : new boolean[] { false, true }) {
+                for (final String separator : new String[] { "\n", "\r\n", "\r" }) {
+                    final XmlOutputFormat fmt = new XmlOutputFormat();
+                    fmt.setKeepBlankLines(keep);
+                    fmt.setTrimText(trim);
+                    fmt.setPadText(false);
+                    fmt.setSuppressDeclaration(true);
+                    fmt.setLineSeparator(separator);
+                    final String expected = start + (keep ? "\n" : "") + cdata
+                            + (trim ? "A.java, B.java, C.java," : list) + end;
+                    String xml = input;
+                    for (int pass = 0; pass < 2; pass++) {
+                        final ByteArrayOutputStream out = new ByteArrayOutputStream();
+                        format(new ByteArrayInputStream(xml.getBytes(UTF_8)), out, fmt);
+                        xml = out.toString(UTF_8);
+                        assertThat(xml, is(expected.replace("\n", separator)));
+                    }
+                }
+            }
+        }
     }
 
     /**
