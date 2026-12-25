@@ -426,6 +426,55 @@ class AbstractXmlPluginTest {
         assertThrows(MojoExecutionException.class, mojo::execute);
     }
 
+    /**
+     * Wrap root attributes for format and check.
+     *
+     * @throws Exception the exception
+     */
+    @Test
+    void wrapRootAttributesForFormatAndCheck() throws Exception {
+        final File proj = createProjectDir("wrap");
+        final File target = createTargetDir(proj);
+        final String root = "<project xmlns=\"urn:project\"";
+        final String namespace = "xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"";
+        final String schema = "xsi:schemaLocation=\"urn:project project.xsd\">";
+        final String child = "<child a=\"1\" b=\"2\"/>";
+        writeXmlFile(proj, "sample.xml", root + " " + namespace + " " + schema + child + "</project>");
+        final File file = proj.toPath().resolve("sample.xml").toFile();
+        final XmlFormatPlugin formatter = configureMojo(new XmlFormatPlugin(), proj, target);
+        final XmlCheckPlugin checker = configureMojo(new XmlCheckPlugin(), proj, target);
+        setFieldValue(formatter, "lineEnding", LineEnding.CRLF);
+        setFieldValue(checker, "lineEnding", LineEnding.CRLF);
+        formatter.execute();
+        assertThat(fileToString(file), containsString(root + " " + namespace + " " + schema));
+        setFieldValue(checker, "wrapRootAttributes", true);
+        assertThrows(MojoExecutionException.class, checker::execute);
+        setFieldValue(formatter, "wrapRootAttributes", true);
+        formatter.execute();
+        final String indent = "\r\n         ";
+        assertThat(fileToString(file), containsString(root + indent + namespace + indent + schema));
+        assertThat(fileToString(file), containsString(child));
+        checker.execute();
+    }
+
+    /**
+     * Wrap ordinary attributes with blank lines.
+     *
+     * @throws Exception the exception
+     */
+    @Test
+    void wrapOrdinaryAttributesWithBlankLines() throws Exception {
+        final File proj = createProjectDir("wrap-blank");
+        final XmlFormatPlugin formatter = configureMojo(new XmlFormatPlugin(), proj, createTargetDir(proj));
+        writeXmlFile(proj, "sample.xml", "<root a=\"1\" b=\"a&amp;b\">\n\n  <child/>\n\n</root>");
+        setFieldValue(formatter, "keepBlankLines", true);
+        setFieldValue(formatter, "wrapRootAttributes", true);
+        setFieldValue(formatter, "lineEnding", LineEnding.LF);
+        formatter.execute();
+        assertThat(fileToString(proj.toPath().resolve("sample.xml").toFile()),
+                containsString("<root a=\"1\"\n      b=\"a&amp;b\">\n\n  <child/>"));
+    }
+
     // -------------------------------------------------------------------------
     // Helpers
     // -------------------------------------------------------------------------

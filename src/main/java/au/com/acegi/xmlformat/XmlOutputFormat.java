@@ -21,6 +21,9 @@ public class XmlOutputFormat extends OutputFormat {
     /** The keep blank lines. */
     private boolean keepBlankLines;
 
+    /** The wrap root attributes. */
+    private boolean wrapRootAttributes;
+
     /**
      * Instantiates a new xml output format.
      */
@@ -50,5 +53,23 @@ public class XmlOutputFormat extends OutputFormat {
      */
     public void setKeepBlankLines(final boolean keepBlankLines) {
         this.keepBlankLines = keepBlankLines;
+    }
+
+    /**
+     * Returns whether root attributes are aligned on separate lines.
+     *
+     * @return true if wrapping is enabled
+     */
+    public boolean isWrapRootAttributes() {
+        return wrapRootAttributes;
+    }
+
+    /**
+     * Controls wrapping of root attributes and namespace declarations.
+     *
+     * @param wrapRootAttributes true to start a new line before each attribute after the first
+     */
+    public void setWrapRootAttributes(final boolean wrapRootAttributes) {
+        this.wrapRootAttributes = wrapRootAttributes;
     }
 }

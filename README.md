@@ -16,3 +16,17 @@ This plugin automatically formats all XML files in your project. It will skip ch
 Usage
 - Requires java 11 or better
 - Requires maven 3.6.3 or better
+
+## Wrapping root attributes
+
+Set `wrapRootAttributes` to `true` in the plugin configuration or use
+`-DwrapRootAttributes=true` for either the `xml-format` or `xml-check` goal. The default is `false`.
+The first attribute stays on the opening line. Each following attribute or namespace
+declaration aligns under it. Child elements keep their usual formatting.
+
+```xml
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+</project>
+```

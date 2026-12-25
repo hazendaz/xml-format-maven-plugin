@@ -14,12 +14,11 @@ import java.util.regex.Pattern;
 
 import org.apache.commons.lang3.StringUtils;
 import org.dom4j.Node;
-import org.dom4j.io.XMLWriter;
 
 /**
- * Subclass of {@link XMLWriter} that preserves blank lines in outupt (at most one of them, among two subsequent tags).
+ * Preserves at most one blank line between subsequent tags.
  */
-class BlankLinesWriter extends XMLWriter {
+class BlankLinesWriter extends RootAttributeWriter {
 
     /** The whitespace pattern. */
     private static final Pattern WHITESPACE_PATTERN = Pattern.compile("[ \\t\\r\\f]+");

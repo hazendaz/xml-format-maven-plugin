@@ -92,7 +92,7 @@ final class FormatUtil {
         if (fmt.isKeepBlankLines()) {
             xmlWriter = new BlankLinesWriter(out, fmt);
         } else {
-            xmlWriter = new XMLWriter(out, fmt);
+            xmlWriter = new RootAttributeWriter(out, fmt);
         }
         return xmlWriter;
     }

@@ -178,6 +178,12 @@ public abstract class AbstractXmlPlugin extends AbstractMojo {
     private boolean keepBlankLines;
 
     /**
+     * Align subsequent root attributes and namespace declarations under the first attribute.
+     */
+    @Parameter(property = "wrapRootAttributes", defaultValue = "false")
+    private boolean wrapRootAttributes;
+
+    /**
      * Instantiates a new abstract xml plugin.
      */
     public AbstractXmlPlugin() {
@@ -323,6 +329,7 @@ public abstract class AbstractXmlPlugin extends AbstractMojo {
         fmt.setTrimText(trimText);
         fmt.setXHTML(xhtml);
         fmt.setKeepBlankLines(keepBlankLines);
+        fmt.setWrapRootAttributes(wrapRootAttributes);
         return fmt;
     }
 
