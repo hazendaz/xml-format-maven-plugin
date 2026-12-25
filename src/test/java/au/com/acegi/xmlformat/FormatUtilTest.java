@@ -49,7 +49,11 @@ public class FormatUtilTest {
     public FormatUtilTest() {
     }
 
-    /** Keep significant whitespace and escape text when normalizing line endings. */
+    /** Keep significant whitespace and escape text when normalizing line endings.
+     *
+     * @throws DocumentException the document exception
+     * @throws IOException the io exception
+     */
     @Test
     void preservesSignificantWhitespace() throws DocumentException, IOException {
         final XmlOutputFormat fmt = new XmlOutputFormat();
@@ -62,7 +66,11 @@ public class FormatUtilTest {
         assertThat(out.toString(UTF_8), is(xml.replace("\n", "\r\n") + "\r\n"));
     }
 
-    /** Verify issue 37 with both writers and a second formatting pass. */
+    /** Verify issue 37 with both writers and a second formatting pass.
+     *
+     * @throws DocumentException the document exception
+     * @throws IOException the io exception
+     */
     @Test
     void preservesMultilineContentAndLineEndings() throws DocumentException, IOException {
         final String list = "\n    A.java,\n    B.java,\n    C.java,\n  ";

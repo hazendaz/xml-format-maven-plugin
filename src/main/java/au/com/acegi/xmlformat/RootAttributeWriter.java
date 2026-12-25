@@ -75,7 +75,11 @@ class RootAttributeWriter extends XMLWriter {
         writer.write(normalizeLineEndings(isEscapeText() ? escapeElementEntities(text) : text));
     }
 
-    /** XML parsing normalizes source line breaks to LF. */
+    /** XML parsing normalizes source line breaks to LF.
+     *
+     * @param text the text
+     * @return the string
+     */
     private String normalizeLineEndings(final String text) {
         return text.replace("\n", getOutputFormat().getLineSeparator());
     }
@@ -108,7 +112,11 @@ class RootAttributeWriter extends XMLWriter {
         }
     }
 
-    /** Discard existing indentation unless blank lines are requested. */
+    /** Discard existing indentation unless blank lines are requested.
+     *
+     * @param text the text
+     * @throws IOException the io exception
+     */
     protected void writeBlankLine(final String text) throws IOException {
         // Only BlankLinesWriter preserves blank lines.
     }
