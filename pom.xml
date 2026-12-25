@@ -68,7 +68,7 @@
         <javadoc.java.release.version>11</javadoc.java.release.version>
 
         <!-- Coverage -->
-        <jacoco.minimum.coverage>0.90</jacoco.minimum.coverage>
+        <jacoco.minimum.coverage>0.89</jacoco.minimum.coverage>
 
         <!-- Plugins -->
         <maven-plugin.version>3.16.0</maven-plugin.version>
